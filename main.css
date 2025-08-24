@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+:root{
+    --primary: #ff3700;
+}
+.body{
+    background-color: black;
+    font-family: "Poppins",sans-serif;
+
+}
+header{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:30px 10px;
+    z-index: 10;
+}
+.logo{
+    text-decoration: none;
+    font-size: 40px;
+    color: white;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+.nav{
+    display: flex;
+}
+.nav li{
+    list-style:none;
+    margin:0 10px;
+}
+
+.nav li a{
+    color:white;
+    text-decoration:none;
+    font-weight: 5px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition:0.3s;
+}
+.nav li:hover a{ /*doubt*/
+    color:var(--primary) /*hover with diff color*/
+}
+
+.search{
+    position:relative;/*doubt*/
+    width: 300px;
+    height: 40px;
+}
+.search input{
+    position: absolute;
+    left: 0;
+    top:0;
+    width:100%;
+    height: 100%;
+    color: white;
+    background:transparent;
+    border: 1 solid grey;
+    outline: none;
+    border: radius 4px; 
+    padding: 0 10px 0 45px !important; /*do*/
+    backdrop-filter: blur(10px);
+}  
+.search input::placeholder{
+    color: white;
+     
+}
+.search i{
+    position: absolute;
+    top: 50%;
+    transform:translateY(-50%);
+    left: 10px;
+    padding-right: 10px;
+    color: white;
+    border-right: 1px solid white;
+}
+.banner{
+    position: relative;
+    width: 100%;
+    padding: 0 100px;
+    min-height: 100vh;/*do*/
+    display: flex;
+    justify-content: space-between;/*do*/
+    align-items: center;
+    background:url("bg-little-mermaid.jpg") no-repeat; /*no repeat so that the img does not repeat itself*/
+    background-size: cover;
+    background-position: center;
+    overflow:hidden;
+    transition: 0.5s;
+}
+.banner::before{ 
+    position:absolute;
+    content:'';
+    top:0;
+    left:0;
+    right: 0;  
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color:rgba(0, 0, 0, 0.5); /*to make it blur*/      
+}
+.content{
+    position:relative;
+    max-width: 550px;
+    display: none;
+    visibility: hidden;
+    transform: scale(0);
+    transition: 0.5s;
+}
+
+.content.active{
+    display: block;
+    visibility: visible;
+    transform: scale(1);
+    transition: 0.5s;
+}
+.movie-title{
+    max-width: 250px;
+}
+.banner .content h4{
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 400;
+    font-size: 30px;
+}
+.banner.content h4 span{
+    padding: 0 10px;
+    border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+.banner .content h4 span:first-child{/*new*/
+    padding-left: 0;
+}
+.banner .content h4 span:last-child{/*new*/
+    border-right:none;
+}
+.banner .content h4 span i{
+    background: var(--primary);
+    color: white;
+    padding: 0.8px;
+    display: inline-block;
+    border-radius: 2px;
+}
+.banner .content p{ /*impt*/
+    font-size: lem;
+    font-weight: ;
+    line-height:1.5em;
+    color:white;
+    margin: 10px 0 20px;
+}
+.banner .content .button a{ /* .banner(space).content(space)button(Space)a*/
+    position: relative; /*position rel vs abso diff*/
+    display:inline-block; /*impt*/
+    margin-right: 10px;
+    background: var(--primary);
+    color: white;
+    padding: 6px 20px;
+    text-decoration: none;
+    font-weight:500 ;
+    letter-spacing:1px ;
+    text-transform:uppercase ;
+    transition:0.5s ;
+    cursor:pointer;
+}
+.banner .content .button a:nth-child(2){ /*do*/
+    background-color: rgba(0, 0, 0, 0.5);
+    border:1px solid rgba(255, 255, 255, 0.2);/*mylist becomes transparant*/
+
+
+}    
+.banner .content .button a:hover:nth-child(2){ /*to give the effect of mylist when hover*/
+    background:var(--primary)
+}    
+.banner .carousel-box{/*refer all proper once*/
+    position: relative;
+    min-width: 950px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:rgba(0, 0 , 0, 0.2) ;
+    box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255 , 255, 0.1);
+    backdrop-filter: blur(20px);/*to blur the carousal bg*/
+    border-radius: 10px;
+}
+.carousel{
+    position:relative;
+    height:400px;
+    perspective: 1500;/*new*/
+}    
+.carousel .carousel-item{
+    width:250px ;
+    cursor:pointer ;
+}
+.carousel .carousel-item .img{/*new*/
+max-width: ;
+border-radius: ;
+transform:translateX(8px) translateY(-100px); /*new*/
+object-fit:cover ;
+object-position:center;
+}
+.play{
+    position:absolute;
+    bottom:50px;
+    left:100px;
+    display:inline-flex;
+    justify-content:flex-start;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    text-transform:uppercase;
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-size: 1.2rem;
+    cursor:pointer !important;
+    transition:0.3s;
+}
+.play i{
+    margin-right: 10px;
+    font-size: 40px;
+    cursor: pointer !important;
+}
+.play:hover{
+    color:var(--primary)
+}
+.sci{
+    position: absolute;
+    bottom:50px;
+    right:30px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px; /*used to sep the logo of social media as it was stuck together*/
+}    
+.sci a{
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 1px;
+    font-size:25px;
+    transition: 0.3s;
+    cursor:pointer;
+}
+.sci a:hover{
+    color:var(--primary);
+}
+
+
+
